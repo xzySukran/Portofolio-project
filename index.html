@@ -1,0 +1,480 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Arsip Proyek · Portofolio</title>
+<meta name="description" content="Kumpulan proyek web, Android, bot Telegram, dan keamanan siber yang sudah dan sedang saya buat.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=JetBrains+Mono:wght@500;700&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+
+:root{
+  --ink:#0d0e17; --ink-2:#141624; --ink-3:#1d2032; --line:#2c3048;
+  --black:#06070d;                      
+  --paper:#eeebe4; --paper-dim:#b4b0a8; --muted:#8a879a;
+  --violet:#6d55e8; --ember:#ff7a1a; --crimson:#e5283a; --gold:#f5c542; --jade:#22b59a;
+  --r:4px; --ease:cubic-bezier(.22,1,.36,1);
+  --display:"Dela Gothic One", system-ui, sans-serif;
+  --body:"Zen Kaku Gothic New", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --mono:"JetBrains Mono", ui-monospace, Menlo, monospace;
+}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;background:var(--ink);color:var(--paper);font:16px/1.6 var(--body);min-height:100vh;overflow-x:hidden}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+code{font-family:var(--mono);font-size:.9em}
+button{font:inherit;letter-spacing:inherit;text-transform:inherit}
+
+#wave{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
+
+.wrap{position:relative;z-index:1;width:min(1240px,100% - 40px);margin-inline:auto}
+.label{font:700 12px/1 var(--mono);letter-spacing:.04em;text-transform:uppercase}
+
+.topbar{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:22px 0;border-bottom:1px solid var(--line);color:var(--paper-dim)}
+.brand{display:flex;align-items:center;gap:12px;color:var(--paper);text-decoration:none}
+.stats{display:flex;flex-direction:column;align-items:flex-end;gap:8px;text-align:right}
+.visits{display:inline-flex;align-items:center;gap:6px;color:var(--muted);white-space:nowrap}
+.visits svg{width:16px;height:16px;flex:none;overflow:visible;color:#3dff8f;animation:eyeGlow 5s ease-in-out infinite}
+.visits .lid{transform-box:fill-box;transform-origin:center;animation:eyeBlink 5s ease-in-out infinite}
+@keyframes eyeBlink{
+  0%,78%,100%{transform:scaleY(1)}
+  84%{transform:scaleY(.12)}
+  86%{transform:scaleY(.12)}
+  92%{transform:scaleY(1)}
+}
+@keyframes eyeGlow{
+  0%,78%,100%{color:#3dff8f;filter:drop-shadow(0 0 2px #3dff8f) drop-shadow(0 0 6px rgba(61,255,143,.75))}
+  40%{color:#6bffab;filter:drop-shadow(0 0 3px #6bffab) drop-shadow(0 0 9px rgba(61,255,143,.9))}
+  84%,86%{color:#2a8a5a;filter:drop-shadow(0 0 0 rgba(61,255,143,0)) drop-shadow(0 0 0 rgba(61,255,143,0))}
+  92%{color:#3dff8f;filter:drop-shadow(0 0 2px #3dff8f) drop-shadow(0 0 6px rgba(61,255,143,.75))}
+}
+.visits b{color:inherit;font-weight:700}
+.vnum{color:#3dff8f;animation:numGlow 5s ease-in-out infinite}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+@keyframes numGlow{
+  0%,78%,100%{color:#3dff8f;text-shadow:0 0 4px rgba(61,255,143,.85),0 0 12px rgba(61,255,143,.45)}
+  40%{color:#6bffab;text-shadow:0 0 5px rgba(107,255,171,.95),0 0 16px rgba(61,255,143,.6)}
+  84%,86%{color:var(--muted);text-shadow:0 0 0 rgba(61,255,143,0),0 0 0 rgba(61,255,143,0)}
+  92%{color:#3dff8f;text-shadow:0 0 4px rgba(61,255,143,.85),0 0 12px rgba(61,255,143,.45)}
+}
+.brand-mark{width:34px;height:34px;display:grid;place-items:center;background:var(--paper);color:var(--ink);font:17px/1 var(--display);border-radius:var(--r);box-shadow:3px 3px 0 var(--crimson)}
+
+.hero{display:grid;grid-template-columns:1fr auto;gap:32px;align-items:end;padding:64px 0 40px}
+.hero h1{font:400 clamp(44px,7.5vw,92px)/.95 var(--display);text-transform:uppercase;margin:0}
+.hero h1 .stroke{display:block;color:transparent;-webkit-text-stroke:2px var(--paper)}
+.hero h1 .fill{display:block;width:fit-content;position:relative;isolation:isolate}
+.hero h1 .fill::after{content:"";position:absolute;left:-.12em;right:-.18em;bottom:.06em;height:.24em;background:var(--crimson);transform:skewX(-14deg);z-index:-1}
+.hero-lead{max-width:52ch;color:var(--paper-dim);font-size:17px;margin:24px 0 0}
+.kanji{writing-mode:vertical-rl;font:clamp(40px,5.5vw,76px)/1 var(--display);color:var(--ink);background:var(--paper);padding:18px 12px;border-radius:var(--r);box-shadow:6px 6px 0 var(--black),6px 6px 0 2px var(--crimson);transform:rotate(2deg);user-select:none}
+
+.toolbar{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center;justify-content:space-between;padding:0 0 30px}
+.filters{display:flex;flex-wrap:wrap;gap:8px}
+.chip{border:1.5px solid var(--line);background:var(--ink);color:var(--paper-dim);padding:11px 15px;border-radius:999px;cursor:pointer;transition:background .2s,color .2s,border-color .2s}
+.chip:hover{border-color:var(--paper-dim);color:var(--paper)}
+.chip[aria-pressed="true"]{background:var(--paper);color:var(--ink);border-color:var(--paper)}
+.chip span{opacity:.55;margin-left:6px}
+.count{color:var(--muted)}
+
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,360px),1fr));gap:32px 28px;padding-bottom:88px}
+.card{--accent:var(--violet);position:relative;display:flex;flex-direction:column;background:var(--ink-2);border:2px solid var(--black);border-radius:var(--r);box-shadow:6px 6px 0 var(--black);transition:transform .3s var(--ease),box-shadow .3s var(--ease);animation:rise .6s var(--ease) both;animation-delay:calc(var(--i) * 60ms)}
+.card[hidden]{display:none}
+.card[data-theme="ember"]{--accent:var(--ember)}
+.card[data-theme="crimson"]{--accent:var(--crimson)}
+.card[data-theme="jade"]{--accent:var(--jade)}
+.card:hover{transform:translate(-3px,-3px);box-shadow:9px 9px 0 var(--accent)}
+@keyframes rise{from{opacity:0;transform:translateY(16px)}}
+
+.ep{position:absolute;top:-14px;left:18px;z-index:2;background:var(--accent);color:var(--black);padding:7px 10px;border:2px solid var(--black);border-radius:2px;transform:rotate(-3deg)}
+
+.preview{margin:12px 12px 0;border:2px solid var(--black);border-radius:2px;overflow:hidden;background:var(--ink-3);cursor:zoom-in}
+.chrome{display:flex;align-items:center;gap:10px;height:32px;padding:0 10px;background:var(--paper);color:var(--ink);border-bottom:2px solid var(--black)}
+.chrome i{width:8px;height:8px;border-radius:50%;background:var(--ink);opacity:.22}
+.chrome i:first-child{background:var(--accent);opacity:1}
+.chrome .url{flex:1;min-width:0;font:500 12px/1 var(--mono);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;opacity:.7;margin-left:4px}
+.screen{position:relative;aspect-ratio:16/10;overflow:hidden;background:var(--ink-3);display:grid;place-items:center;color:var(--muted)}
+.screen iframe{position:absolute;top:0;left:0;width:1280px;height:800px;border:0;transform-origin:0 0;transform:scale(var(--s,.28));pointer-events:none;background:#fff;opacity:0;transition:opacity .4s}
+.screen iframe.loaded{opacity:1}
+.screen img,.shot img{width:100%;height:100%;object-fit:cover;object-position:top}
+
+.body{display:flex;flex-direction:column;gap:12px;padding:18px;flex:1}
+.meta{display:flex;justify-content:space-between;gap:12px}
+.status{display:inline-flex;align-items:center;gap:7px}
+.status::before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor}
+.status[data-s="live"]{color:var(--jade)}
+.status[data-s="wip"]{color:var(--ember)}
+.status[data-s="draft"]{color:var(--gold)}
+.year{color:var(--muted);font-weight:500}
+.card h2{font:400 24px/1.15 var(--display);margin:0}
+.desc{margin:0;color:var(--paper-dim);font-size:15px}
+.tags{display:flex;flex-wrap:wrap;gap:6px;padding:0;margin:2px 0 0;list-style:none}
+.tags li{font:500 12px/1 var(--mono);padding:6px 8px;border-radius:2px;background:var(--ink-3);color:var(--paper-dim);border:1px solid var(--line)}
+.actions{display:grid;grid-template-columns:1fr 1.25fr;gap:10px;margin-top:auto;padding-top:8px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:0 14px;font:700 14px/1 var(--body);text-decoration:none;border-radius:var(--r);border:2px solid var(--line);cursor:pointer;transition:transform .18s var(--ease),box-shadow .18s var(--ease),border-color .2s}
+.btn svg{width:16px;height:16px;flex:none}
+.btn-ghost{background:transparent;color:var(--paper)}
+.btn-ghost:hover{border-color:var(--paper)}
+.btn-primary{background:var(--accent);color:var(--black);border-color:var(--black);box-shadow:3px 3px 0 var(--black)}
+.btn-primary:hover{transform:translate(-2px,-2px);box-shadow:5px 5px 0 var(--black)}
+.btn-primary:active{transform:translate(1px,1px);box-shadow:1px 1px 0 var(--black)}
+.empty{grid-column:1/-1;text-align:center;padding:72px 20px;border:2px dashed var(--line);border-radius:var(--r);color:var(--paper-dim);background:var(--ink)}
+
+dialog{width:min(1200px,100vw - 32px);height:min(860px,100vh - 32px);max-width:none;max-height:none;padding:0;border:2px solid var(--black);border-radius:var(--r);background:var(--ink-2);color:var(--paper);box-shadow:10px 10px 0 var(--accent,var(--violet));overflow:hidden}
+dialog[open]{display:flex;flex-direction:column;animation:pop .3s var(--ease)}
+dialog::backdrop{background:rgba(6,7,13,.86)}
+@keyframes pop{from{opacity:0;transform:translateY(10px)}}
+.bar{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:12px 14px;border-bottom:2px solid var(--black);background:var(--paper);color:var(--ink)}
+.bar h3{font:400 17px/1.2 var(--display);margin:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:32ch}
+.bar .url{flex:1;min-width:140px;font:500 12px/1 var(--mono);padding:10px 12px;border-radius:999px;background:rgba(13,14,23,.08);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.seg{display:flex;border:2px solid var(--ink);border-radius:var(--r);overflow:hidden}
+.seg button{border:0;background:transparent;color:var(--ink);cursor:pointer;padding:10px 12px}
+.seg button[aria-pressed="true"]{background:var(--ink);color:var(--paper)}
+.icon-btn{display:inline-grid;place-items:center;width:40px;height:40px;border-radius:var(--r);border:2px solid var(--ink);background:transparent;color:var(--ink);cursor:pointer}
+.icon-btn:hover{background:var(--ink);color:var(--paper)}
+.icon-btn svg{width:18px;height:18px}
+.stage{flex:1;display:grid;place-items:center;padding:16px;background:var(--ink)}
+.stage iframe{width:100%;height:100%;border:2px solid var(--black);border-radius:2px;background:#fff;transition:width .4s var(--ease)}
+.stage.mobile iframe{width:390px;max-width:100%}
+.note{margin:0;font:500 12px/1.5 var(--mono);color:var(--muted);padding:10px 14px;border-top:1px solid var(--line)}
+
+dialog[data-mode="summary"]{height:fit-content;max-height:calc(100vh - 32px);width:min(960px,100vw - 32px)}
+dialog[data-mode="summary"] :is(.seg,.stage,.note,.bar h3),
+dialog[data-mode="web"] .summary{display:none}
+/* min-height:0 + baris setinggi isinya: tanpa ini, di layar kecil baris gambar ikut menyusut
+   sehingga gambar sampul menimpa judul dan teks ringkasan. */
+.summary{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);grid-auto-rows:max-content;align-content:start;gap:28px;padding:24px;overflow:auto;min-height:0;flex:1 1 auto}
+.summary .shot{position:relative;aspect-ratio:16/10;border:2px solid var(--black);border-radius:2px;overflow:hidden;align-self:start}
+.summary h4{font:400 clamp(24px,3vw,32px)/1.15 var(--display);margin:8px 0 14px}
+.summary .text p{margin:0 0 12px;color:var(--paper-dim)}
+.summary ul.points{margin:4px 0 18px;padding-left:20px;color:var(--paper)}
+.summary ul.points li{margin-bottom:6px}
+.summary ul.points li::marker{color:var(--accent)}
+.summary .btn{margin-top:18px;width:fit-content}
+
+.cover{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;gap:8px;padding:8%;background:var(--black);font:500 clamp(12px,1.6vw,15px)/1.4 var(--mono);color:var(--paper-dim);text-align:left}
+.cover b{color:var(--accent)}
+.cover + img{position:absolute;inset:0}
+
+footer{border-top:1px solid var(--line);padding:28px 0 40px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font:500 12px/1.5 var(--mono);color:var(--muted)}
+
+@media (max-width:760px){
+  .hero{grid-template-columns:1fr;padding-top:44px}
+  .kanji,.bar h3{display:none}
+  .seg{order:3}
+  .summary{grid-template-columns:1fr;padding:18px}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+}
+</style>
+</head>
+<body>
+<canvas id="wave" aria-hidden="true"></canvas>
+
+<div class="wrap">
+  <header class="topbar">
+    <a class="brand label" href="#"><span class="brand-mark" aria-hidden="true">作</span><span id="owner"></span></a>
+    <div class="stats">
+      <span class="label" id="total"></span>
+      <span class="label visits" id="visits" aria-live="polite"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g class="lid"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3" fill="currentColor" fill-opacity=".25"/></g></svg><span class="sr">Dikunjungi </span><span class="vnum"><b id="visitCount">···</b> kali</span></span>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div>
+      <h1><span class="stroke">Arsip</span><span class="fill">Proyek</span></h1>
+      <p class="hero-lead">Kumpulan proyek web, Android, bot Telegram, dan keamanan siber yang sudah dan sedang saya kerjakan. Klik kartu untuk melihat preview atau ringkasannya.</p>
+    </div>
+    <div class="kanji" aria-hidden="true">作品集</div>
+  </section>
+
+  <div class="toolbar">
+    <div class="filters" role="group" aria-label="Filter kategori proyek" id="filters"></div>
+    <span class="label count" id="shown" aria-live="polite"></span>
+  </div>
+
+  <main class="grid" id="grid"></main>
+
+  <footer><span>© <span id="yr"></span> <span id="ownerFoot"></span></span><span></span></footer>
+</div>
+
+<dialog id="viewer" aria-labelledby="vTitle">
+  <div class="bar">
+    <h3 id="vTitle"></h3>
+    <span class="url" id="vUrl"></span>
+    <div class="seg label" role="group" aria-label="Ukuran layar">
+      <button type="button" data-view="desktop">Desktop</button>
+      <button type="button" data-view="mobile">Mobile</button>
+    </div>
+    <a class="icon-btn" id="vOpen" target="_blank" rel="noopener" aria-label="Buka di tab baru">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h6v6M20 4 10 14M19 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1h5"/></svg>
+    </a>
+    <button class="icon-btn" type="button" id="vClose" aria-label="Tutup preview">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg>
+    </button>
+  </div>
+  <div class="summary">
+    <div class="shot" id="sShot"></div>
+    <div class="text">
+      <span class="label" id="sMeta"></span>
+      <h4 id="sTitle"></h4>
+      <div id="sBody"></div>
+      <a class="btn btn-primary" id="sLink" target="_blank" rel="noopener">Lihat Repo di GitHub</a>
+    </div>
+  </div>
+  <div class="stage" id="stage">
+    <iframe id="vFrame" title="Preview proyek" sandbox="allow-scripts allow-same-origin allow-forms allow-popups"></iframe>
+  </div>
+  <p class="note">Halaman kosong? Beberapa situs menolak ditampilkan di dalam frame. Pakai tombol ↗ untuk membukanya langsung.</p>
+</dialog>
+
+<script>
+
+const OWNER = "Muhammad Sukran";
+const PROJECTS = [
+  { title: "SI-Kasang Kulim Zoo berbasis SPA", desc: "Halaman berbasis SPA (Single Page Aplication), memuat informasi dalam satu page.", url: "https://kasang-kulim-zoo.netlify.app/", status: "live", year: 2025, tags: ["HTML", "CSS", "JavaScript","Vue.js"] },
+  { title: "Sistem E-ticketing", desc: "Prototype Sistem E-ticketing untuk masyarakat mengurus berkas besuk masyarakat binaan Rutan Kelas 1 Pekanbaru", url: "https://userinterfacekanwil.netlify.app/", status: "live", year: 2025, tags: ["React", "Vite", "Node", "JavaScript"] },
+  { title: "Transfer File Antar Perangkat", desc: "Kirim file utuh langsung dari browser ke browser tanpa akun, tanpa upload ke server, dan tanpa kompresi ulang.", url: "https://transferfiledevice.netlify.app/", status: "live", year: 2026, tags: ["WebRTC", "MQTT", "JavaScript"] },
+  { title: "Tur Mode Pes", desc: "Halaman mode turnamen bracket Generator dan mode acak club system.", url: "https://tourmodepess.netlify.app/", status: "wip", year: 2026, tags: ["HTML", "CSS", "JavaScript"] },
+  { title: "SmartBin IoT", desc: "Dashboard web real-time untuk tong sampah pintar: memantau volume, berat, dan status tutup otomatis dari sensor ESP32 lewat Firebase.", url: "https://generator-penetasan.netlify.app/", status: "live", year: 2025, tags: ["React", "ESP32", "Firebase", "IoT"] },
+  {
+  type: "github",
+  category: "Platform",
+  title: "Telegram Bot Platform",
+  desc: "Empat bot Telegram dalam satu server gratis: Guard anti-spam, Stiker, Music dari YouTube, dan File Store. Deploy sekali klik ke Oracle Cloud.",
+  url: "https://github.com/xzySukran/telegram-bot-platform",
+  summary: "Platform open source (AGPL-3.0) yang menjalankan empat bot Telegram dalam satu proses Python: Guard untuk menjaga grup dari spam, Stiker untuk mengubah gambar dan video menjadi stiker, Music untuk memutar lagu dari link YouTube di voice chat, dan File Store untuk mengubah file menjadi link. Bot yang menyala ditentukan dari Config Vars yang diisi, dengan batas satu bot per kategori di plan gratis.\n\nPengguna cukup menekan tombol Deploy to Oracle Cloud di README dan mengisi form. Terraform dan cloud-init lalu membuat server Always Free, memasang Docker, dan menjalankan semua bot. Setiap bot melapor ke grup log dan bisa diatur owner langsung dari chat Telegram.",
+  points: [
+    "Guard: captcha anggota baru, anti-flood, anti-link, kata terlarang, warn/mute/ban, dan ban global",
+    "Stiker: gambar, video, dan GIF jadi stiker lewat Pillow + FFmpeg, pack pribadi /kang, serta stiker + audio",
+    "Music: memutar link YouTube di voice chat grup dan channel lewat akun asisten + py-tgcalls",
+    "File Store: file disimpan di channel gudang lalu dibagikan lewat link /start, dengan force-sub dan auto-delete",
+    "Deploy sekali klik ke Oracle Cloud Always Free (Terraform, cloud-init, Docker)",
+    "Panel owner di Telegram (/bots, /setvar, /logs, /update) dengan token disensor dari log"
+  ],
+  status: "live", year: 2026,
+  tags: ["Python", "Telegram Bot", "Hydrogram", "py-tgcalls", "yt-dlp", "FFmpeg", "Docker", "Terraform", "Oracle Cloud"]
+},
+  {
+  type: "github",
+  category: "Android",
+  title: "Test Speed 2",
+  desc: "Aplikasi Android untuk memantau ping, sisa baterai, dan FPS, sekaligus membersihkan proses latar belakang dengan satu tombol.",
+  url: "https://github.com/muhammadsukran/Apk-TestSpeed2",
+  image: "img/testspeed2.png",
+  summary: "Aplikasi Android berbasis Kotlin yang menampilkan kondisi perangkat dalam satu layar: waktu respons jaringan (ping), persentase baterai, dan frame rate. Satu tombol Start menjalankan semua pengukuran sekaligus merapikan perangkat, dengan menghentikan proses latar belakang, mengosongkan cache aplikasi, dan memicu pembersihan memori.\n\nRepo ini juga berisi eksperimen server Node.js (Express + Socket.IO) untuk meneruskan tangkapan layar dari perangkat ke halaman web secara real-time.",
+  points: [
+    "Ping ke server diukur secara asynchronous supaya tampilan tidak macet",
+    "FPS dihitung dari interval frame lewat Choreographer",
+    "Sisa baterai dibaca langsung dari BatteryManager",
+    "Menghentikan proses latar belakang dan mengosongkan cache dengan satu tombol",
+    "Server Node.js + Socket.IO untuk eksperimen screen mirroring ke browser",
+    "Mendukung Android 5.0 (API 21) sampai Android 14 (API 34)"
+  ],
+  status: "live", year: 2024,
+  tags: ["Kotlin", "Android", "Node.js", "Socket.IO"]
+},
+  {
+  type: "github",
+  category: "Cyber Security",
+  title: "Tracking IP",
+  desc: "Tool baris perintah Python untuk mencari informasi geolokasi dan jaringan dari sebuah alamat IP publik.",
+  url: "https://github.com/xzySukran/Tracking-IP.git",
+  image: "img/Tracking.png",
+  summary: "Tool OSINT sederhana berbasis Python. Kamu memasukkan alamat IP publik, lalu tool ini mengambil datanya dari API ipinfo.io dan menampilkan hostname, kota, wilayah, negara, koordinat, organisasi atau ISP, kode pos, serta zona waktu langsung di terminal.\n\nKoordinat yang didapat otomatis diubah menjadi link Google Maps. IP privat atau reserved (bogon) dikenali dan ditolak. Tersedia juga script install.sh yang memeriksa dan memasang Python3, pip3, serta pustaka requests secara otomatis di sistem berbasis Debian.",
+  points: [
+    "Lookup geolokasi IP via API ipinfo.io",
+    "Validasi format IPv4 sebelum mengirim request",
+    "Deteksi IP bogon (privat atau reserved)",
+    "Link Google Maps otomatis dari koordinat",
+    "Script instalasi otomatis untuk Debian, Ubuntu, dan Kali",
+    "Tampilan terminal berwarna dengan banner ASCII"
+  ],
+  status: "live", year: 2024,
+  tags: ["Python", "OSINT", "Requests", "Bash"]
+},
+  {
+  type: "github",
+  category: "Cyber Security",
+  title: "Spy-Web",
+  desc: "Tool simulasi dan pengujian keamanan berbasis web untuk mengevaluasi kerentanan serta perizinan pada perangkat target.",
+  url: "https://github.com/xzySukran/Spy-Web.git",
+  image: "img/Spy-web.webp",
+  summary: "Tool penetration testing berbasis web untuk menguji kesadaran keamanan (security awareness) dan manajemen izin browser pada perangkat target. Dengan memanfaatkan web API dan skrip server-side, tool ini mensimulasikan pengumpulan data diagnostik perangkat, lokasi GPS, hingga akses kamera melalui tautan yang dikirimkan ke target.\n\nDirancang untuk kebutuhan pengujian penetrasi etis (ethical hacking) dan audit keamanan internal guna melihat sejauh mana informasi perangkat dapat terekspos ketika pengguna memberikan izin pada sebuah halaman web.",
+  points: [
+    "Pengujian izin akses browser (kamera, lokasi, dan info perangkat)",
+    "Pengumpulan metadata dan fingerprint perangkat target secara real-time",
+    "Antarmuka web ringan yang mudah dikustomisasi untuk skenario phishing",
+    "Pencatatan log hasil pengujian otomatis di sisi server",
+    "Mendukung tunneling lokal untuk pengujian lintas jaringan",
+    "Ditujukan untuk edukasi, audit keamanan, dan simulasi pentest"
+  ],
+  status: "live", year: 2024,
+  tags: ["Python", "HTML5", "JavaScript", "Bash", "WebRTC", "Geolocation API", "Pentest"]
+},
+];
+
+
+const THEMES = ["violet", "ember", "crimson", "jade"];
+const STATUS = { live: "Live", wip: "Dikerjakan", draft: "Draft" };
+const $ = s => document.querySelector(s);
+const pad = n => String(n).padStart(2, "0");
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
+const host = u => { try { const x = new URL(u); return x.host + x.pathname.replace(/\/$/, ""); } catch { return u; } };
+const css = name => getComputedStyle(document.documentElement).getPropertyValue(name).trim();
+const isRepo = p => p.type === "github";
+// Kategori diambil dari field "category". Tanpa field itu: repo GitHub -> "Repo", situs -> "Web".
+const category = p => p.category || (isRepo(p) ? "Repo" : "Web");
+const svg = d => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">${d}</svg>`;
+const ICON = {
+  eye: svg(`<path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/>`),
+  doc: svg(`<path d="M14 3H6a1 1 0 0 0-1 1v16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V8Z"/><path d="M14 3v5h5M9 13h6M9 17h6"/>`),
+  go:  svg(`<path d="M5 12h14m-6-6 6 6-6 6"/>`)
+};
+
+const cover = p => `<div class="cover"><span><b>$</b> git clone ${esc(host(p.url))}</span><span>${esc(p.title)}</span></div>`
+  + (p.image ? `<img src="${esc(p.image)}" alt="" loading="lazy" onerror="this.remove()">` : "");
+
+$("#owner").textContent = OWNER;
+$("#ownerFoot").textContent = OWNER;
+$("#yr").textContent = new Date().getFullYear();
+$("#total").textContent = `${pad(PROJECTS.length)} Proyek`;
+
+// Penghitung pengunjung unik (dihitung sekali per perangkat, disimpan di Cloudflare D1).
+fetch("/api/visitors", { method: "POST", credentials: "same-origin", cache: "no-store" })
+  .then(r => r.ok ? r.json() : Promise.reject())
+  .then(d => { $("#visitCount").textContent = Number(d.total).toLocaleString("id-ID"); })
+  .catch(() => {
+    $("#visitCount").textContent = "—";
+    $("#visits").title = "Penghitung aktif setelah situs di-deploy ke Cloudflare Pages dengan database D1";
+  });
+
+
+const grid = $("#grid");
+grid.innerHTML = PROJECTS.length ? PROJECTS.map((p, i) => {
+  const repo = isRepo(p);
+  const screen = repo ? cover(p)
+    : p.image ? `<img src="${esc(p.image)}" alt="" loading="lazy">`
+    : `<span class="label">Memuat…</span><iframe data-src="${esc(p.url)}" title="Preview ${esc(p.title)}" tabindex="-1" aria-hidden="true" sandbox="allow-scripts allow-same-origin"></iframe>`;
+  return `
+  <article class="card" data-theme="${THEMES[i % 4]}" data-cat="${esc(category(p))}" style="--i:${i}">
+    <span class="ep label">EP. ${pad(i + 1)}</span>
+    <div class="preview" role="button" tabindex="0" data-open="${i}" aria-label="${repo ? "Lihat ringkasan" : "Lihat preview"} ${esc(p.title)}">
+      <div class="chrome"><i></i><i></i><i></i><span class="url">${esc(host(p.url))}</span></div>
+      <div class="screen">${screen}</div>
+    </div>
+    <div class="body">
+      <div class="meta label">
+        <span class="status" data-s="${esc(p.status)}">${esc(STATUS[p.status] || category(p))}</span>
+        <span class="year">${p.status ? esc(category(p)) + " · " : ""}${esc(p.year)}</span>
+      </div>
+      <h2>${esc(p.title)}</h2>
+      <p class="desc">${esc(p.desc)}</p>
+      ${p.tags?.length ? `<ul class="tags">${p.tags.map(t => `<li>${esc(t)}</li>`).join("")}</ul>` : ""}
+      <div class="actions">
+        <button class="btn btn-ghost" type="button" data-open="${i}">${repo ? ICON.doc + "Ringkasan" : ICON.eye + "Preview"}</button>
+        <a class="btn btn-primary" href="${esc(p.url)}" target="_blank" rel="noopener">${repo ? "Lihat Repo" : "Kunjungi"}${ICON.go}</a>
+      </div>
+    </div>
+  </article>`;
+}).join("")
+  : `<p class="empty">Belum ada proyek. Tambahkan di bagian <code>PROJECTS</code> pada index.html.</p>`;
+
+
+const ro = new ResizeObserver(es => es.forEach(e => e.target.style.setProperty("--s", e.contentRect.width / 1280)));
+const io = new IntersectionObserver(es => es.forEach(e => {
+  if (!e.isIntersecting) return;
+  const f = e.target.querySelector("iframe[data-src]");
+  f.onload = () => { f.classList.add("loaded"); f.previousElementSibling?.remove(); };
+  f.src = f.dataset.src;
+  io.unobserve(e.target);
+}), { rootMargin: "200px" });
+grid.querySelectorAll("iframe[data-src]").forEach(f => { ro.observe(f.parentElement); io.observe(f.parentElement); });
+
+
+let filter = "all";
+function applyFilter() {
+  const counts = {};
+  PROJECTS.forEach(p => counts[category(p)] = (counts[category(p)] || 0) + 1);
+  const opts = [["all", "Semua", PROJECTS.length], ...Object.entries(counts).map(([c, n]) => [c, c, n])];
+  $("#filters").innerHTML = opts.map(([k, label, n]) => `<button class="chip label" type="button" data-f="${esc(k)}" aria-pressed="${k === filter}">${esc(label)}<span>${n}</span></button>`).join("");
+  let shown = 0;
+  grid.querySelectorAll(".card").forEach(c => shown += !(c.hidden = filter !== "all" && c.dataset.cat !== filter));
+  $("#shown").textContent = `Menampilkan ${shown} dari ${PROJECTS.length}`;
+}
+$("#filters").onclick = e => { const b = e.target.closest("[data-f]"); if (b) { filter = b.dataset.f; applyFilter(); } };
+applyFilter();
+
+
+const viewer = $("#viewer"), frame = $("#vFrame");
+const setView = v => {
+  $("#stage").classList.toggle("mobile", v === "mobile");
+  viewer.querySelectorAll(".seg button").forEach(b => b.setAttribute("aria-pressed", b.dataset.view === v));
+};
+function openViewer(i, card) {
+  const p = PROJECTS[i], repo = isRepo(p);
+  viewer.dataset.mode = repo ? "summary" : "web";
+  viewer.style.setProperty("--accent", getComputedStyle(card).getPropertyValue("--accent"));
+  $("#vTitle").textContent = p.title;
+  $("#vUrl").textContent = host(p.url);
+  $("#vOpen").href = p.url;
+  if (repo) {
+    $("#sShot").innerHTML = cover(p);
+    $("#sMeta").textContent = [STATUS[p.status], category(p), p.year].filter(Boolean).join(" · ");
+    $("#sTitle").textContent = p.title;
+    $("#sBody").innerHTML = String(p.summary || p.desc).split(/\n{2,}/).map(t => `<p>${esc(t)}</p>`).join("")
+      + (p.points?.length ? `<ul class="points">${p.points.map(t => `<li>${esc(t)}</li>`).join("")}</ul>` : "")
+      + (p.tags?.length ? `<ul class="tags">${p.tags.map(t => `<li>${esc(t)}</li>`).join("")}</ul>` : "");
+    $("#sLink").href = p.url;
+  } else {
+    setView("desktop");
+    frame.src = p.url;
+  }
+  viewer.showModal();
+}
+viewer.onclose = () => { frame.src = "about:blank"; };
+viewer.onclick = e => { if (e.target === viewer) viewer.close(); };
+$("#vClose").onclick = () => viewer.close();
+viewer.querySelector(".seg").onclick = e => { const b = e.target.closest("[data-view]"); if (b) setView(b.dataset.view); };
+grid.onclick = e => { const t = e.target.closest("[data-open]"); if (t) openViewer(+t.dataset.open, t.closest(".card")); };
+grid.onkeydown = e => {
+  const t = e.target.closest(".preview");
+  if (t && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); openViewer(+t.dataset.open, t.closest(".card")); }
+};
+
+
+const cv = $("#wave"), ctx = cv.getContext("2d");
+const COLORS = ["--violet", "--ember", "--crimson", "--jade"].map(css);
+const still = matchMedia("(prefers-reduced-motion: reduce)");
+let W, H, gap;
+function resize() {
+  const d = Math.min(devicePixelRatio || 1, 2);
+  W = innerWidth; H = innerHeight;
+  gap = W < 700 ? 22 : 30;              
+  cv.width = W * d; cv.height = H * d;
+  ctx.setTransform(d, 0, 0, d, 0, 0);
+  if (still.matches) draw(0);
+}
+function draw(t) {
+  ctx.clearRect(0, 0, W, H);
+  for (let y = gap / 2, row = 0; y < H; y += gap, row++) {
+    ctx.fillStyle = COLORS[Math.min(3, Math.floor(y / H * 4))];  
+    for (let x = gap / 2, col = 0; x < W; x += gap, col++) {
+      const ph = x * .011 + row * .45 - t * .0016;   
+      const crest = Math.max(0, Math.sin(ph)) ** 4;   
+      if (crest < .03) continue;
+      const flicker = .55 + .45 * Math.sin(t * .006 + (row * 7 + col * 13));  
+      const len = 2 + crest * 16;
+      ctx.globalAlpha = crest * flicker * .42;
+      ctx.fillRect(x - len / 2, y + Math.cos(ph) * 7, len, 2);
+    }
+  }
+}
+function loop(t) { draw(t); if (!still.matches) requestAnimationFrame(loop); }
+addEventListener("resize", resize);
+resize();
+requestAnimationFrame(loop);
+</script>
+</body>
+</html>

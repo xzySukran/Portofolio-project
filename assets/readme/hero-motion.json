@@ -1,0 +1,80 @@
+{
+  "width": 1200,
+  "fps": 30,
+  "duration": 5.0,
+  "colors": 256,
+  "dither": "none",
+  "clip_to_base_alpha": false,
+  "max_size_mb": 2.0,
+  "reveals": [
+    {
+      "id": "proyek-bar",
+      "axis": "x",
+      "start": 0.35,
+      "end": 1.15,
+      "exit": {
+        "start": 4.3,
+        "end": 4.9
+      }
+    }
+  ],
+  "layers": [
+    {
+      "id": "proyek-text",
+      "enter": {
+        "start": 0.15,
+        "end": 0.95,
+        "from": [
+          -40,
+          0
+        ]
+      },
+      "exit": {
+        "start": 4.3,
+        "end": 4.9,
+        "to": [
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "id": "kanji",
+      "enter": {
+        "start": 0.6,
+        "end": 1.5,
+        "from": [
+          0,
+          -36
+        ]
+      },
+      "exit": {
+        "start": 4.3,
+        "end": 4.9,
+        "to": [
+          0,
+          -14
+        ]
+      }
+    },
+    {
+      "id": "cats",
+      "enter": {
+        "start": 1.0,
+        "end": 1.8,
+        "from": [
+          0,
+          22
+        ]
+      },
+      "exit": {
+        "start": 4.3,
+        "end": 4.9,
+        "to": [
+          0,
+          10
+        ]
+      }
+    }
+  ]
+}
