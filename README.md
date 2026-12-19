@@ -15,7 +15,7 @@
 
 <br>
 
-<img src="assets/readme/section-01.svg" width="100%" alt="Bab 01 — Proyek: 9 proyek, 4 kategori, 2024 sampai 2026">
+<img src="assets/readme/section-01.svg" width="100%" alt="Bab 01 — Proyek: 10 proyek, 4 kategori, 2024 sampai 2026">
 
 <img src="assets/readme/showcase.svg" width="100%" alt="Sembilan kartu proyek: SI-Kasang Kulim Zoo, Sistem E-ticketing, Transfer File Device, Tur Mode Pes, SmartBin IoT, Telegram Bot Platform, Test Speed 2, Tracking IP, dan Spy-Web">
 
