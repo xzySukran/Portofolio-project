@@ -118,6 +118,11 @@ button{font:inherit;letter-spacing:inherit;text-transform:inherit}
 .btn-primary{background:var(--accent);color:var(--black);border-color:var(--black);box-shadow:3px 3px 0 var(--black)}
 .btn-primary:hover{transform:translate(-2px,-2px);box-shadow:5px 5px 0 var(--black)}
 .btn-primary:active{transform:translate(1px,1px);box-shadow:1px 1px 0 var(--black)}
+/* Tombol untuk proyek yang link-nya belum ada (url kosong) */
+.btn:disabled,.btn[aria-disabled="true"]{opacity:.5;cursor:not-allowed;box-shadow:none}
+.btn-primary:disabled:hover,.btn-primary[aria-disabled="true"]:hover,
+.btn-primary:disabled:active,.btn-primary[aria-disabled="true"]:active{transform:none;box-shadow:none}
+.icon-btn[hidden]{display:none}
 .empty{grid-column:1/-1;text-align:center;padding:72px 20px;border:2px dashed var(--line);border-radius:var(--r);color:var(--paper-dim);background:var(--ink)}
 
 dialog{width:min(1200px,100vw - 32px);height:min(860px,100vh - 32px);max-width:none;max-height:none;padding:0;border:2px solid var(--black);border-radius:var(--r);background:var(--ink-2);color:var(--paper);box-shadow:10px 10px 0 var(--accent,var(--violet));overflow:hidden}
@@ -258,7 +263,7 @@ const PROJECTS = [
 },
   {
   type: "github",
-  category: "Artifact Intelligence",
+  category: "Artificial Intelligence",
   title: "Sign Language Translator",
   desc: "Menerjemahkan bahasa isyarat BISINDO dan SIBI lewat webcam. Gerakan tangan dikenali, disusun menjadi kalimat, lalu dibacakan dengan suara bahasa Indonesia.",
   url: "",
@@ -342,6 +347,9 @@ const esc = s => String(s ?? "").replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};
 const host = u => { try { const x = new URL(u); return x.host + x.pathname.replace(/\/$/, ""); } catch { return u; } };
 const css = name => getComputedStyle(document.documentElement).getPropertyValue(name).trim();
 const isRepo = p => p.type === "github";
+// url kosong = proyek belum dipublikasikan: tombol link dinonaktifkan.
+const hasUrl = p => Boolean(String(p.url ?? "").trim());
+const urlText = p => hasUrl(p) ? host(p.url) : "segera dipublikasikan";
 // Kategori diambil dari field "category". Tanpa field itu: repo GitHub -> "Repo", situs -> "Web".
 const category = p => p.category || (isRepo(p) ? "Repo" : "Web");
 const svg = d => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">${d}</svg>`;
@@ -351,7 +359,7 @@ const ICON = {
   go:  svg(`<path d="M5 12h14m-6-6 6 6-6 6"/>`)
 };
 
-const cover = p => `<div class="cover"><span><b>$</b> git clone ${esc(host(p.url))}</span><span>${esc(p.title)}</span></div>`
+const cover = p => `<div class="cover"><span><b>$</b> ${hasUrl(p) ? "git clone " + esc(host(p.url)) : "git push · segera"}</span><span>${esc(p.title)}</span></div>`
   + (p.image ? `<img src="${esc(p.image)}" alt="" loading="lazy" onerror="this.remove()">` : "");
 
 $("#owner").textContent = OWNER;
@@ -372,14 +380,16 @@ fetch("/api/visitors", { method: "POST", credentials: "same-origin", cache: "no-
 const grid = $("#grid");
 grid.innerHTML = PROJECTS.length ? PROJECTS.map((p, i) => {
   const repo = isRepo(p);
+  const link = hasUrl(p);
   const screen = repo ? cover(p)
     : p.image ? `<img src="${esc(p.image)}" alt="" loading="lazy">`
+    : !link ? `<span class="label">Preview segera hadir</span>`
     : `<span class="label">Memuat…</span><iframe data-src="${esc(p.url)}" title="Preview ${esc(p.title)}" tabindex="-1" aria-hidden="true" sandbox="allow-scripts allow-same-origin"></iframe>`;
   return `
   <article class="card" data-theme="${THEMES[i % 4]}" data-cat="${esc(category(p))}" style="--i:${i}">
     <span class="ep label">EP. ${pad(i + 1)}</span>
     <div class="preview" role="button" tabindex="0" data-open="${i}" aria-label="${repo ? "Lihat ringkasan" : "Lihat preview"} ${esc(p.title)}">
-      <div class="chrome"><i></i><i></i><i></i><span class="url">${esc(host(p.url))}</span></div>
+      <div class="chrome"><i></i><i></i><i></i><span class="url">${esc(urlText(p))}</span></div>
       <div class="screen">${screen}</div>
     </div>
     <div class="body">
@@ -392,7 +402,9 @@ grid.innerHTML = PROJECTS.length ? PROJECTS.map((p, i) => {
       ${p.tags?.length ? `<ul class="tags">${p.tags.map(t => `<li>${esc(t)}</li>`).join("")}</ul>` : ""}
       <div class="actions">
         <button class="btn btn-ghost" type="button" data-open="${i}">${repo ? ICON.doc + "Ringkasan" : ICON.eye + "Preview"}</button>
-        <a class="btn btn-primary" href="${esc(p.url)}" target="_blank" rel="noopener">${repo ? "Lihat Repo" : "Kunjungi"}${ICON.go}</a>
+        ${link
+          ? `<a class="btn btn-primary" href="${esc(p.url)}" target="_blank" rel="noopener">${repo ? "Lihat Repo" : "Kunjungi"}${ICON.go}</a>`
+          : `<button class="btn btn-primary" type="button" disabled title="Link belum tersedia">Segera Hadir</button>`}
       </div>
     </div>
   </article>`;
@@ -431,20 +443,33 @@ const setView = v => {
   viewer.querySelectorAll(".seg button").forEach(b => b.setAttribute("aria-pressed", b.dataset.view === v));
 };
 function openViewer(i, card) {
-  const p = PROJECTS[i], repo = isRepo(p);
-  viewer.dataset.mode = repo ? "summary" : "web";
+  const p = PROJECTS[i], repo = isRepo(p), link = hasUrl(p);
+  // Proyek tanpa link selalu dibuka sebagai ringkasan, karena tidak ada halaman untuk di-preview.
+  viewer.dataset.mode = repo || !link ? "summary" : "web";
   viewer.style.setProperty("--accent", getComputedStyle(card).getPropertyValue("--accent"));
   $("#vTitle").textContent = p.title;
-  $("#vUrl").textContent = host(p.url);
-  $("#vOpen").href = p.url;
-  if (repo) {
+  $("#vUrl").textContent = urlText(p);
+  $("#vOpen").hidden = !link;
+  if (link) $("#vOpen").href = p.url;
+  if (repo || !link) {
     $("#sShot").innerHTML = cover(p);
     $("#sMeta").textContent = [STATUS[p.status], category(p), p.year].filter(Boolean).join(" · ");
     $("#sTitle").textContent = p.title;
     $("#sBody").innerHTML = String(p.summary || p.desc).split(/\n{2,}/).map(t => `<p>${esc(t)}</p>`).join("")
       + (p.points?.length ? `<ul class="points">${p.points.map(t => `<li>${esc(t)}</li>`).join("")}</ul>` : "")
       + (p.tags?.length ? `<ul class="tags">${p.tags.map(t => `<li>${esc(t)}</li>`).join("")}</ul>` : "");
-    $("#sLink").href = p.url;
+    const sLink = $("#sLink");
+    if (link) {
+      sLink.href = p.url;
+      sLink.removeAttribute("aria-disabled");
+      sLink.removeAttribute("tabindex");
+      sLink.textContent = repo ? "Lihat Repo di GitHub" : "Kunjungi Situs";
+    } else {
+      sLink.removeAttribute("href");
+      sLink.setAttribute("aria-disabled", "true");
+      sLink.setAttribute("tabindex", "-1");
+      sLink.textContent = repo ? "Repo segera hadir" : "Link segera hadir";
+    }
   } else {
     setView("desktop");
     frame.src = p.url;
