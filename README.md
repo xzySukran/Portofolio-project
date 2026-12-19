@@ -4,7 +4,7 @@
 
 <br>
 
-![proyek](https://img.shields.io/badge/proyek-09-6d55e8?style=flat-square&labelColor=0d0e17)
+![proyek](https://img.shields.io/badge/proyek-10-6d55e8?style=flat-square&labelColor=0d0e17)
 ![framework](https://img.shields.io/badge/framework-tanpa_(vanilla_JS)-ff7a1a?style=flat-square&labelColor=0d0e17)
 ![host](https://img.shields.io/badge/host-Cloudflare_Pages-F38020?style=flat-square&logo=cloudflare&logoColor=white&labelColor=0d0e17)
 ![database](https://img.shields.io/badge/database-Cloudflare_D1-22b59a?style=flat-square&logo=cloudflare&logoColor=white&labelColor=0d0e17)
