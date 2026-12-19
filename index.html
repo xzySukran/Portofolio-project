@@ -258,6 +258,24 @@ const PROJECTS = [
 },
   {
   type: "github",
+  category: "Artifact Intelligence",
+  title: "Sign Language Translator",
+  desc: "Menerjemahkan bahasa isyarat BISINDO dan SIBI lewat webcam. Gerakan tangan dikenali, disusun menjadi kalimat, lalu dibacakan dengan suara bahasa Indonesia.",
+  url: "",
+  summary: "Prototipe penerjemah bahasa isyarat berbasis Python dan Google Colab. Kamera dibuka di browser, MediaPipe Hand Landmarker mendeteksi hingga dua tangan dan menggambar kerangkanya dengan garis putih, lalu hanya titik landmark yang dikirim ke Python. Video tidak pernah meninggalkan browser. Model klasifikasi mengenali kosakata yang sudah dilatih, dan setiap kata baru diterima setelah isyarat stabil selama satu detik.\n\nKata yang dikonfirmasi disusun menjadi kalimat, termasuk penggabungan imbuhan SIBI seperti ME- + CINTA + -I menjadi \"mencintai\". Saat tangan diam satu detik, kalimat otomatis dibacakan dengan suara Neural bahasa Indonesia. Aplikasi punya tiga mode: Belajar, Deteksi, dan Rekam Data untuk membangun dataset sendiri.",
+  points: [
+    "Mendukung dua standar, BISINDO dan SIBI, dengan kamus, dataset, dan model terpisah",
+    "Deteksi dua tangan sekaligus di browser dengan MediaPipe, plus opsi pengguna kidal",
+    "Konfirmasi kata setelah isyarat stabil 1 detik, tanpa kata dobel saat pose ditahan",
+    "Penyusun kalimat dengan imbuhan SIBI, klitik, tanda baca, Undo, dan Reset",
+    "Kalimat dibacakan otomatis lewat TTS bahasa Indonesia, dengan teks tampil di layar kamera",
+    "Perekaman dataset di browser dan training Random Forest, SVM, atau KNN dengan evaluasi per sesi"
+  ],
+  status: "wip", year: 2026,
+  tags: ["Python", "MediaPipe", "OpenCV", "scikit-learn", "JavaScript", "Google Colab", "edge-tts", "Computer Vision", "Machine Learning"]
+},
+  {
+  type: "github",
   category: "Android",
   title: "Test Speed 2",
   desc: "Aplikasi Android untuk memantau ping, sisa baterai, dan FPS, sekaligus membersihkan proses latar belakang dengan satu tombol.",
