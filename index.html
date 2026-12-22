@@ -174,6 +174,13 @@ footer{border-top:1px solid var(--line);padding:28px 0 40px;display:flex;justify
   .seg{order:3}
   .summary{grid-template-columns:1fr;padding:18px}
 }
+/* Ponsel & tablet: browser mobile (Safari iOS, Chrome Android) sering hanya menggambar
+   sebagian iframe 1280px yang diperkecil dengan transform, sisanya putih. Di layar sentuh
+   iframe dipakai pada ukuran aslinya, jadi situs tampil dengan tata letak mobile-nya sendiri. */
+@media (max-width:760px),(hover:none) and (pointer:coarse){
+  .screen:has(iframe){aspect-ratio:4/3}
+  .screen iframe{width:100%;height:100%;transform:none}
+}
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation:none!important;transition:none!important}
 }
