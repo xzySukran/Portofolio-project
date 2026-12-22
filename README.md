@@ -99,7 +99,7 @@ Semua data proyek ada di array `PROJECTS` dalam `index.html`. Untuk menambah kar
 <img src="assets/readme/section-06.svg" width="100%" alt="Bab 06 — Kontak: email, Instagram, Discord">
 
 <p align="center">
-  <a href="mailto:mhdsukran8@gmail.com"><img src="assets/readme/contact-email.svg" width="240" alt="Email – kirim pesan"></a>
+  <a href="https://mail.google.com/mail/?view=cm&fs=1&to=mhdsukran8@gmail.com&su=Halo%20dari%20GitHub"><img src="assets/readme/contact-email.svg" width="240" alt="Email – kirim pesan"></a>
   <a href="https://instagram.com/mhd.sukran_"><img src="assets/readme/contact-instagram.svg" width="240" alt="Instagram – ikuti"></a>
   <a href="https://discord.gg/QErN8fT9"><img src="assets/readme/contact-discord.svg" width="240" alt="Discord – gabung server"></a>
 </p>
