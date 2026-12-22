@@ -358,8 +358,6 @@ const PROJECTS = [
   title: "LensBridge Camera",
   desc: "Webcam laptop sering buram, padahal kamera iPhone jauh lebih bagus. Halaman Safari ini menjadikan iPhone/iPad webcam PC tanpa aplikasi: cukup ketik kode + PIN, video langsung terenkripsi ke PC.",
   url: "https://lensbridge-cam.system-project.workers.dev/",
-  image: "img/lensbridge-cam.webp",
-  frame: false,
   summary: "Bagian iPhone dari LensBridge. Halaman ini dibuka di Safari, meminta akses kamera, lalu tersambung ke aplikasi LensBridge di PC hanya dengan kode dan PIN yang tampil di layar PC. Tidak perlu aplikasi, kabel, atau akun.\n\nPIN dicocokkan dengan PAKE langsung di browser sehingga tidak pernah dikirim ke server. Setelah itu video H.264 mengalir langsung dari iPhone ke PC lewat WebRTC (DTLS-SRTP) dengan delay rendah. Resolusi, frame rate, dan kualitas diatur dari PC, sedangkan panel Kamera Pro di iPhone mengatur lensa, zoom, eksposur, dan fokus.",
   points: [
     "Pairing kode + PIN dengan PAKE (ristretto255) dan kanal AES-GCM: PIN tidak pernah dikirim ke server",
@@ -376,8 +374,6 @@ const PROJECTS = [
   title: "LensBridge Download",
   desc: "Pintu masuk software LensBridge untuk Windows: unduh satu installer dari domain sendiri, lengkap dengan versi, catatan rilis, checksum SHA-256, dan FAQ masalah umum.",
   url: "https://lensbridge.system-project.workers.dev/",
-  image: "img/lensbridge-download.webp",
-  frame: false,
   summary: "Halaman unduh LensBridge. Pengunjung mendapat satu file LensBridge-Setup.exe yang memasang aplikasi Control Panel dan driver kamera virtual sekaligus, beserta panduan singkat dan jawaban untuk masalah umum seperti SmartScreen, delay, dan Wi-Fi kos.\n\nRilisnya otomatis: tag versi di repo software membangun installer lewat GitHub Actions, lalu halaman ini mengunduhnya saat deploy, mengecek SHA-256, dan menyajikannya dari domainnya sendiri. Sebelum deploy, skrip pemeriksa menolak bila ada data pribadi seperti token atau alamat sumber di folder publik.",
   points: [
     "Installer disajikan dari domain sendiri; sumber GitHub Release tidak tampil di halaman",
