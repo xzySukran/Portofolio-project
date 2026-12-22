@@ -1,10 +1,11 @@
 <div align="center">
 
-<img src="assets/readme/hero.gif" width="100%" alt="Arsip Proyek — halaman web berisi daftar proyek portofolio Muhammad Sukran: web, Android, bot Telegram, dan cyber security">
+<img src="assets/readme/hero.gif" width="100%" alt="Arsip Proyek — halaman web berisi 13 proyek portofolio Muhammad Sukran: web, Android, bot Telegram, cyber security, AI, IoT, dan software desktop">
 
 <br>
 
-![proyek](https://img.shields.io/badge/proyek-10-6d55e8?style=flat-square&labelColor=0d0e17)
+![proyek](https://img.shields.io/badge/proyek-13-6d55e8?style=flat-square&labelColor=0d0e17)
+![baru](https://img.shields.io/badge/baru-%2B3-f5c542?style=flat-square&labelColor=0d0e17)
 ![framework](https://img.shields.io/badge/framework-tanpa_(vanilla_JS)-ff7a1a?style=flat-square&labelColor=0d0e17)
 ![host](https://img.shields.io/badge/host-Cloudflare_Pages-F38020?style=flat-square&logo=cloudflare&logoColor=white&labelColor=0d0e17)
 ![host](https://img.shields.io/badge/host-Netlify-00C7B7?style=flat-square&logo=netlify&logoColor=white&labelColor=0d0e17)
@@ -12,21 +13,25 @@
 
 </div>
 
-**Halaman web berisi daftar proyek portofolio yang saya kerjakan.** Web app, aplikasi Android, bot Telegram, sampai tools cyber security saya kumpulkan dalam satu halaman interaktif. Tiap proyek tampil sebagai "episode" lengkap dengan preview, status, tahun, dan teknologi yang dipakai.
+**Halaman web berisi daftar proyek portofolio yang saya kerjakan.** Web app, aplikasi Android, bot Telegram, tools cyber security, AI, sampai software desktop saya kumpulkan dalam satu halaman interaktif. Tiap proyek tampil sebagai "episode" lengkap dengan preview, status, tahun, dan teknologi yang dipakai.
 
 <br>
 
-<img src="assets/readme/section-01.svg" width="100%" alt="Bab 01 — Proyek: 10 proyek, 4 kategori, 2024 sampai 2026">
+<img src="assets/readme/section-01.svg" width="100%" alt="Bab 01 — Proyek: 13 proyek, 6 kategori, 2024 sampai 2026">
 
-<img src="assets/readme/showcase.svg" width="100%" alt="Sembilan kartu proyek: SI-Kasang Kulim Zoo, Sistem E-ticketing, Transfer File Device, Tur Mode Pes, SmartBin IoT, Telegram Bot Platform, Test Speed 2, Tracking IP, dan Spy-Web">
+<img src="assets/readme/showcase.svg" width="100%" alt="Tiga belas kartu proyek: SI-Kasang Kulim Zoo, Sistem E-ticketing, Transfer File, Tournament Bracket, SmartBin IoT, Telegram Bot Platform, Sign Language Translator, Test Speed 2, Tracking IP, Spy-Web, serta tiga proyek baru LensBridge Camera, LensBridge Download, dan LensBridge">
 
-Proyek web bisa langsung di-preview di dalam halaman (tampilan desktop dan mobile). Proyek berbentuk repo seperti bot, tools, dan aplikasi Android tampil dalam mode ringkasan berisi penjelasan dan daftar fitur. Chip filter memisahkan kategori Web, Android, Platform, dan Cyber Security.
+| Total | Sebelumnya | Baru ditambahkan |
+|:-:|:-:|---|
+| **13 proyek** | 10 | **+3**: LensBridge Camera (Web), LensBridge Download (Web), LensBridge (Desktop · repo) |
+
+Proyek web bisa langsung di-preview di dalam halaman (tampilan desktop dan mobile). Proyek berbentuk repo seperti bot, tools, aplikasi Android, dan software desktop tampil dalam mode ringkasan berisi gambar sampul, penjelasan, dan daftar fitur. Chip filter memisahkan kategori **Web, Platform, AI, Android, Cyber Security, dan Desktop**, dan menu **Urutkan** menyusun kartu berdasarkan episode, judul (A–Z / Z–A), atau tahun (terbaru / terlama).
 
 <br>
 
 <img src="assets/readme/section-02.svg" width="100%" alt="Bab 02 — Teknologi yang saya pakai di semua proyek">
 
-<img src="assets/readme/stack.svg" width="100%" alt="Teknologi per kategori. Frontend: Vue.js, React, Vite, HTML5, CSS3, JavaScript. Backend dan cloud: Node.js, Python, Firebase, Docker, Terraform, Oracle Cloud. Mobile dan IoT: Kotlin, Android, ESP32, MQTT. Realtime dan bot: WebRTC, Socket.IO, Telegram Bot, FFmpeg, yt-dlp. Security: OSINT, Pentest, Bash, Geolocation API. Halaman ini: HTML, CSS, vanilla JS, Cloudflare Pages, Cloudflare D1, Web Crypto">
+<img src="assets/readme/stack.svg" width="100%" alt="Teknologi per kategori. Frontend: Vue.js, React, Vite, HTML5, CSS3, JavaScript, PWA. Backend dan cloud: Node.js, Python, Firebase, Docker, Terraform, Oracle Cloud, Cloudflare Workers, Durable Objects. Mobile dan IoT: Kotlin, Android, ESP32, MQTT. Realtime dan bot: WebRTC, Socket.IO, Telegram Bot, FFmpeg, yt-dlp, H.264. Security: OSINT, Pentest, Bash, Geolocation API, PAKE, AES-GCM. AI dan machine learning: Machine Learning, MediaPipe, OpenCV, scikit-learn, Google Colab, edge-tts. Desktop dan sistem: Rust, egui, Media Foundation, WebAssembly, Windows 11, GitHub Actions. Halaman ini: HTML, CSS, vanilla JS, Cloudflare Pages, Cloudflare D1, Web Crypto">
 
 Halaman portofolionya sendiri dibangun **tanpa framework dan tanpa build step**: HTML semantik, CSS modern (`grid`, `clamp()`, custom properties, `<dialog>`), dan vanilla JavaScript (`IntersectionObserver`, `ResizeObserver`, `<canvas>`). Backend-nya cukup satu Cloudflare Pages Function dan database Cloudflare D1.
 
@@ -64,7 +69,7 @@ Tabel `visitors` dibuat otomatis saat request pertama ke `/api/visitors`.
 .
 ├── index.html      # UI + data proyek (array PROJECTS) + logika front-end
 ├── _worker.js      # Pages Function: endpoint /api/visitors + file statis
-├── img/            # Screenshot proyek
+├── img/            # Screenshot & gambar sampul proyek
 └── assets/readme/  # Aset visual README (SVG sumber + GIF hero)
 ```
 
@@ -82,6 +87,7 @@ Semua data proyek ada di array `PROJECTS` dalam `index.html`. Untuk menambah kar
   desc: "Deskripsi singkat satu kalimat.",
   url: "https://link-proyek.com",
   image: "img/screenshot.png", // opsional, jadi sampul kartu
+  frame: false,                // opsional: situs yang menolak iframe dibuka sebagai ringkasan
   status: "live",              // live | wip | draft
   year: 2026,
   tags: ["React", "Node"],     // teknologi yang dipakai

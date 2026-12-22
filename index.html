@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Arsip Proyek · Portofolio</title>
-<meta name="description" content="Kumpulan proyek web, Android, bot Telegram, dan keamanan siber yang sudah dan sedang saya buat.">
+<meta name="description" content="Kumpulan proyek web, Android, bot Telegram, keamanan siber, AI, dan software desktop yang sudah dan sedang saya buat.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=JetBrains+Mono:wght@500;700&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" rel="stylesheet">
@@ -76,6 +76,11 @@ button{font:inherit;letter-spacing:inherit;text-transform:inherit}
 .chip[aria-pressed="true"]{background:var(--paper);color:var(--ink);border-color:var(--paper)}
 .chip span{opacity:.55;margin-left:6px}
 .count{color:var(--muted)}
+.tools{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.sort{display:inline-flex;align-items:center;gap:10px;color:var(--muted)}
+.sort select{appearance:none;-webkit-appearance:none;font:700 12px/1 var(--mono);letter-spacing:.04em;text-transform:uppercase;color:var(--paper);background:var(--ink) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%23eeebe4' stroke-width='2'/%3E%3C/svg%3E") no-repeat right 14px center/10px;border:1.5px solid var(--line);border-radius:999px;padding:11px 36px 11px 15px;cursor:pointer;transition:border-color .2s}
+.sort select:hover{border-color:var(--paper-dim)}
+.sort select option{background:var(--ink-2);color:var(--paper);text-transform:none}
 
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,360px),1fr));gap:32px 28px;padding-bottom:88px}
 .card{--accent:var(--violet);position:relative;display:flex;flex-direction:column;background:var(--ink-2);border:2px solid var(--black);border-radius:var(--r);box-shadow:6px 6px 0 var(--black);transition:transform .3s var(--ease),box-shadow .3s var(--ease);animation:rise .6s var(--ease) both;animation-delay:calc(var(--i) * 60ms)}
@@ -189,14 +194,25 @@ footer{border-top:1px solid var(--line);padding:28px 0 40px;display:flex;justify
   <section class="hero">
     <div>
       <h1><span class="stroke">Arsip</span><span class="fill">Proyek</span></h1>
-      <p class="hero-lead">Kumpulan proyek web, Android, bot Telegram, dan keamanan siber yang sudah dan sedang saya kerjakan. Klik kartu untuk melihat preview atau ringkasannya.</p>
+      <p class="hero-lead">Kumpulan proyek web, Android, bot Telegram, keamanan siber, AI, dan software desktop yang sudah dan sedang saya kerjakan. Klik kartu untuk melihat preview atau ringkasannya.</p>
     </div>
     <div class="kanji" aria-hidden="true">作品集</div>
   </section>
 
   <div class="toolbar">
     <div class="filters" role="group" aria-label="Filter kategori proyek" id="filters"></div>
-    <span class="label count" id="shown" aria-live="polite"></span>
+    <div class="tools">
+      <label class="sort label"><span>Urutkan</span>
+        <select id="sort" aria-label="Urutkan proyek">
+          <option value="ep">Episode</option>
+          <option value="az">Judul A–Z</option>
+          <option value="za">Judul Z–A</option>
+          <option value="new">Tahun terbaru</option>
+          <option value="old">Tahun terlama</option>
+        </select>
+      </label>
+      <span class="label count" id="shown" aria-live="polite"></span>
+    </div>
   </div>
 
   <main class="grid" id="grid"></main>
@@ -263,7 +279,7 @@ const PROJECTS = [
 },
   {
   type: "github",
-  category: "Artificial Intelligence",
+  category: "AI",
   title: "Sign Language Translator",
   desc: "Menerjemahkan bahasa isyarat BISINDO dan SIBI lewat webcam. Gerakan tangan dikenali, disusun menjadi kalimat, lalu dibacakan dengan suara bahasa Indonesia.",
   url: "",
@@ -337,6 +353,61 @@ const PROJECTS = [
   status: "live", year: 2024,
   tags: ["Python", "HTML5", "JavaScript", "Bash", "WebRTC", "Geolocation API", "Pentest"]
 },
+  {
+  category: "Web",
+  title: "LensBridge Camera",
+  desc: "Webcam laptop sering buram, padahal kamera iPhone jauh lebih bagus. Halaman Safari ini menjadikan iPhone/iPad webcam PC tanpa aplikasi: cukup ketik kode + PIN, video langsung terenkripsi ke PC.",
+  url: "https://lensbridge-cam.system-project.workers.dev/",
+  image: "img/lensbridge-cam.webp",
+  frame: false,
+  summary: "Bagian iPhone dari LensBridge. Halaman ini dibuka di Safari, meminta akses kamera, lalu tersambung ke aplikasi LensBridge di PC hanya dengan kode dan PIN yang tampil di layar PC. Tidak perlu aplikasi, kabel, atau akun.\n\nPIN dicocokkan dengan PAKE langsung di browser sehingga tidak pernah dikirim ke server. Setelah itu video H.264 mengalir langsung dari iPhone ke PC lewat WebRTC (DTLS-SRTP) dengan delay rendah. Resolusi, frame rate, dan kualitas diatur dari PC, sedangkan panel Kamera Pro di iPhone mengatur lensa, zoom, eksposur, dan fokus.",
+  points: [
+    "Pairing kode + PIN dengan PAKE (ristretto255) dan kanal AES-GCM: PIN tidak pernah dikirim ke server",
+    "Video langsung iPhone → PC lewat WebRTC P2P, encoder hardware iPhone, prioritas jaringan tinggi",
+    "Kamera Pro: lensa Ultra Wide/Tele, zoom, EV, ISO, shutter, white balance, fokus manual, senter",
+    "Blur latar bawaan iPhone (efek Potret) dan posisi iPhone dari sensor gerak untuk Landscape-kan di PC",
+    "Mode layar penuh, bisa dipasang ke Layar Utama (PWA), layar tetap menyala saat streaming"
+  ],
+  status: "live", year: 2026,
+  tags: ["JavaScript", "WebRTC", "getUserMedia", "PAKE", "AES-GCM", "Web Crypto", "PWA", "Cloudflare Workers"]
+},
+  {
+  category: "Web",
+  title: "LensBridge Download",
+  desc: "Pintu masuk software LensBridge untuk Windows: unduh satu installer dari domain sendiri, lengkap dengan versi, catatan rilis, checksum SHA-256, dan FAQ masalah umum.",
+  url: "https://lensbridge.system-project.workers.dev/",
+  image: "img/lensbridge-download.webp",
+  frame: false,
+  summary: "Halaman unduh LensBridge. Pengunjung mendapat satu file LensBridge-Setup.exe yang memasang aplikasi Control Panel dan driver kamera virtual sekaligus, beserta panduan singkat dan jawaban untuk masalah umum seperti SmartScreen, delay, dan Wi-Fi kos.\n\nRilisnya otomatis: tag versi di repo software membangun installer lewat GitHub Actions, lalu halaman ini mengunduhnya saat deploy, mengecek SHA-256, dan menyajikannya dari domainnya sendiri. Sebelum deploy, skrip pemeriksa menolak bila ada data pribadi seperti token atau alamat sumber di folder publik.",
+  points: [
+    "Installer disajikan dari domain sendiri; sumber GitHub Release tidak tampil di halaman",
+    "Versi, ukuran, catatan rilis, dan SHA-256 dibaca dari latest.json (juga dipakai aplikasi PC untuk cek pembaruan)",
+    "Rilis otomatis: GitHub Actions → repository_dispatch → verifikasi SHA-256 → deploy",
+    "Pemeriksa data pribadi sebelum deploy dan header keamanan ketat (CSP, HSTS, X-Frame-Options)",
+    "Tanpa framework dan tanpa build step: HTML, CSS, vanilla JS di Cloudflare Workers"
+  ],
+  status: "live", year: 2026,
+  tags: ["HTML", "CSS", "Vanilla JS", "Node.js", "Cloudflare Workers", "GitHub Actions", "Security Headers", "SHA-256"]
+},
+  {
+  type: "github",
+  category: "Desktop",
+  title: "LensBridge",
+  desc: "Repo utama LensBridge: software Windows berbasis Rust dengan driver kamera virtual, server signaling di Cloudflare, serta web kamera iPhone dan web unduhan, disatukan lewat git submodule.",
+  url: "https://github.com/xzySukran/lensbridge",
+  image: "img/lensbridge.webp",
+  summary: "LensBridge menjadikan kamera iPhone/iPad webcam Windows hanya lewat Safari. Repo ini menyatukan tiga repo mandiri sebagai git submodule: lensbridge-system (software PC, driver kamera virtual, installer, dan server signaling), lensbridge-iphone-web (halaman kamera), dan lensbridge-download-web (halaman unduh). Setiap bagian punya versi dan deploy Cloudflare sendiri.\n\nSoftware PC ditulis dengan Rust: Control Panel egui, penerima WebRTC dengan decoder H.264, efek Percantik dan orientasi, serta driver kamera virtual Media Foundation untuk Windows 11 sehingga muncul sebagai LensBridge Camera di Zoom, Meet, dan OBS. Server signaling berjalan di Cloudflare Workers (Rust/WebAssembly) dengan satu Durable Object per kode, dan hanya meneruskan pesan pairing yang terenkripsi.",
+  points: [
+    "Software Windows (Rust, egui): kode + PIN, pengaturan resolusi/fps/kualitas, Percantik, Landscape-kan",
+    "Driver kamera virtual Media Foundation: muncul sebagai LensBridge Camera di aplikasi video call",
+    "Keamanan: PAKE ristretto255 + AES-GCM untuk pairing, video end-to-end DTLS-SRTP",
+    "Tahan jaringan bermasalah: Happy Eyeballs IPv4/IPv6 dan cadangan DNS-over-HTTPS",
+    "Server signaling Cloudflare Workers + Durable Objects (Rust → WebAssembly), WebSocket Hibernation",
+    "Installer & uninstaller modern, aturan Windows Firewall otomatis, rilis lewat GitHub Actions"
+  ],
+  status: "live", year: 2026,
+  tags: ["Rust", "egui", "WebRTC", "H.264", "Media Foundation", "PAKE", "Cloudflare Workers", "Durable Objects", "WebAssembly", "GitHub Actions", "Windows 11"]
+},
 ];
 
 
@@ -351,6 +422,8 @@ const isRepo = p => p.type === "github";
 // url kosong = proyek belum dipublikasikan: tombol link dinonaktifkan.
 const hasUrl = p => Boolean(String(p.url ?? "").trim());
 const urlText = p => hasUrl(p) ? host(p.url) : "segera dipublikasikan";
+// Situs yang menolak ditampilkan di dalam frame (frame: false) dibuka sebagai ringkasan + gambar.
+const framable = p => !isRepo(p) && hasUrl(p) && p.frame !== false;
 // Kategori diambil dari field "category". Tanpa field itu: repo GitHub -> "Repo", situs -> "Web".
 const category = p => p.category || (isRepo(p) ? "Repo" : "Web");
 const svg = d => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">${d}</svg>`;
@@ -387,9 +460,9 @@ grid.innerHTML = PROJECTS.length ? PROJECTS.map((p, i) => {
     : !link ? `<span class="label">Preview segera hadir</span>`
     : `<span class="label">Memuat…</span><iframe data-src="${esc(p.url)}" title="Preview ${esc(p.title)}" tabindex="-1" aria-hidden="true" sandbox="allow-scripts allow-same-origin"></iframe>`;
   return `
-  <article class="card" data-theme="${THEMES[i % 4]}" data-cat="${esc(category(p))}" style="--i:${i}">
+  <article class="card" data-theme="${THEMES[i % 4]}" data-cat="${esc(category(p))}" data-i="${i}" style="--i:${i}">
     <span class="ep label">EP. ${pad(i + 1)}</span>
-    <div class="preview" role="button" tabindex="0" data-open="${i}" aria-label="${repo ? "Lihat ringkasan" : "Lihat preview"} ${esc(p.title)}">
+    <div class="preview" role="button" tabindex="0" data-open="${i}" aria-label="${framable(p) ? "Lihat preview" : "Lihat ringkasan"} ${esc(p.title)}">
       <div class="chrome"><i></i><i></i><i></i><span class="url">${esc(urlText(p))}</span></div>
       <div class="screen">${screen}</div>
     </div>
@@ -402,7 +475,7 @@ grid.innerHTML = PROJECTS.length ? PROJECTS.map((p, i) => {
       <p class="desc">${esc(p.desc)}</p>
       ${p.tags?.length ? `<ul class="tags">${p.tags.map(t => `<li>${esc(t)}</li>`).join("")}</ul>` : ""}
       <div class="actions">
-        <button class="btn btn-ghost" type="button" data-open="${i}">${repo ? ICON.doc + "Ringkasan" : ICON.eye + "Preview"}</button>
+        <button class="btn btn-ghost" type="button" data-open="${i}">${framable(p) ? ICON.eye + "Preview" : ICON.doc + "Ringkasan"}</button>
         ${link
           ? `<a class="btn btn-primary" href="${esc(p.url)}" target="_blank" rel="noopener">${repo ? "Lihat Repo" : "Kunjungi"}${ICON.go}</a>`
           : `<button class="btn btn-primary" type="button" disabled title="Link belum tersedia">Segera Hadir</button>`}
@@ -437,6 +510,19 @@ function applyFilter() {
 $("#filters").onclick = e => { const b = e.target.closest("[data-f]"); if (b) { filter = b.dataset.f; applyFilter(); } };
 applyFilter();
 
+// Urutkan kartu: nomor episode tetap, hanya posisi kartu yang berpindah.
+const SORTS = {
+  ep:  (a, b) => a.i - b.i,
+  az:  (a, b) => a.p.title.localeCompare(b.p.title, "id", { sensitivity: "base" }) || a.i - b.i,
+  za:  (a, b) => b.p.title.localeCompare(a.p.title, "id", { sensitivity: "base" }) || a.i - b.i,
+  new: (a, b) => (b.p.year || 0) - (a.p.year || 0) || a.i - b.i,
+  old: (a, b) => (a.p.year || 0) - (b.p.year || 0) || a.i - b.i,
+};
+$("#sort").onchange = e => {
+  const cards = [...grid.querySelectorAll(".card")].map(el => ({ el, i: +el.dataset.i, p: PROJECTS[+el.dataset.i] }));
+  cards.sort(SORTS[e.target.value] || SORTS.ep).forEach(({ el }, n) => { el.style.setProperty("--i", n); grid.appendChild(el); });
+};
+
 
 const viewer = $("#viewer"), frame = $("#vFrame");
 const setView = v => {
@@ -446,13 +532,14 @@ const setView = v => {
 function openViewer(i, card) {
   const p = PROJECTS[i], repo = isRepo(p), link = hasUrl(p);
   // Proyek tanpa link selalu dibuka sebagai ringkasan, karena tidak ada halaman untuk di-preview.
-  viewer.dataset.mode = repo || !link ? "summary" : "web";
+  const web = framable(p);
+  viewer.dataset.mode = web ? "web" : "summary";
   viewer.style.setProperty("--accent", getComputedStyle(card).getPropertyValue("--accent"));
   $("#vTitle").textContent = p.title;
   $("#vUrl").textContent = urlText(p);
   $("#vOpen").hidden = !link;
   if (link) $("#vOpen").href = p.url;
-  if (repo || !link) {
+  if (!web) {
     $("#sShot").innerHTML = cover(p);
     $("#sMeta").textContent = [STATUS[p.status], category(p), p.year].filter(Boolean).join(" · ");
     $("#sTitle").textContent = p.title;
