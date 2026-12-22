@@ -99,15 +99,9 @@ Semua data proyek ada di array `PROJECTS` dalam `index.html`. Untuk menambah kar
 <img src="assets/readme/section-06.svg" width="100%" alt="Bab 06 — Kontak: email, Instagram, Discord">
 
 <p align="center">
-  <a href="mailto:mhdsukran8@gmail.com" title="Email: mhdsukran8@gmail.com"><img src="https://skillicons.dev/icons?i=gmail&theme=dark" width="64" height="64" alt="Email"></a>
-  &nbsp;&nbsp;&nbsp;
-  <a href="https://instagram.com/mhd.sukran_" title="Instagram: @mhd.sukran_"><img src="https://skillicons.dev/icons?i=instagram" width="64" height="64" alt="Instagram"></a>
-  &nbsp;&nbsp;&nbsp;
-  <a href="https://discord.gg/QErN8fT9" title="Discord server"><img src="https://skillicons.dev/icons?i=discord" width="64" height="64" alt="Discord"></a>
-</p>
-
-<p align="center">
-  <sub><code>mhdsukran8@gmail.com</code> &nbsp;·&nbsp; <code>@mhd.sukran_</code> &nbsp;·&nbsp; <code>discord.gg/QErN8fT9</code></sub>
+  <a href="mailto:mhdsukran8@gmail.com"><img src="assets/readme/contact-email.svg" width="240" alt="Email – kirim pesan"></a>
+  <a href="https://instagram.com/mhd.sukran_"><img src="assets/readme/contact-instagram.svg" width="240" alt="Instagram – ikuti"></a>
+  <a href="https://discord.gg/QErN8fT9"><img src="assets/readme/contact-discord.svg" width="240" alt="Discord – gabung server"></a>
 </p>
 
 <p align="center"><sub>作品集 · Muhammad Sukran</sub></p>
