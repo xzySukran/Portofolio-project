@@ -442,6 +442,23 @@ const PROJECTS = [
   status: "live", year: 2026,
   tags: ["Rust", "egui", "WebRTC", "H.264", "Media Foundation", "PAKE", "Cloudflare Workers", "Durable Objects", "WebAssembly", "GitHub Actions", "Windows 11"]
 },
+ {
+  category: "Web",
+  title: "Rectifolia",
+  desc: "Banyak aplikasi pemindai canggih mengunci ekspor di paket berbayar. Rectifolia meluruskan dan membersihkan foto dokumen langsung di browser, lalu menyimpannya sebagai PDF, Word, atau gambar secara gratis.",
+  url: "https://rectifolia.pages.dev",
+  summary: "Masalah: aplikasi pemindai makin canggih, tetapi pengguna paket gratis sering tertahan di langkah terakhir. Dokumennya sudah rapi, namun ekspornya harus bayar dan fitur terbaiknya dikunci.\n\nSolusi: Rectifolia membuka semua fiturnya tanpa akun, watermark, atau biaya ekspor. Tepi kertas dicari otomatis, tiap baris teks diluruskan walau kertasnya bergelombang, bayangan dibersihkan, lalu hasilnya disimpan sebagai PDF, Word, atau gambar. Pemindaian berjalan di browser, jadi foto dokumen tidak diunggah ke server. Namanya dari bahasa Latin rectus (lurus) dan folium (lembar).",
+  points: [
+    "Tepi kertas dideteksi otomatis, dengan empat sudut dan empat sisi yang tetap bisa digeser sendiri",
+    "Pelurusan per baris teks dan garis tabel, bukan sekadar memutar satu halaman",
+    "Foto menyamping atau terbalik ditegakkan dari arah barisnya",
+    "Enam filter dengan pratinjau langsung, termasuk mode Dokumen untuk memutihkan kertas",
+    "Ekspor PDF, Word (.docx), JPG, dan PNG, dengan pilihan kertas A4, F4, dan Letter",
+    "Pemrosesan gambar di Web Worker + OffscreenCanvas supaya animasi tetap mulus"
+  ],
+  status: "live", year: 2026,
+  tags: ["React", "TypeScript", "Vite", "Motion", "Web Worker", "OffscreenCanvas", "IndexedDB", "Cloudflare Pages"]
+},
 ];
 
 

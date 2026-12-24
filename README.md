@@ -1,11 +1,11 @@
 <div align="center">
 
-<img src="assets/readme/hero.gif" width="100%" alt="Arsip Proyek — halaman web berisi 13 proyek portofolio Muhammad Sukran: web, Android, bot Telegram, cyber security, AI, IoT, dan software desktop">
+<img src="assets/readme/hero.gif" width="100%" alt="Arsip Proyek — halaman web berisi 14 proyek portofolio Muhammad Sukran: web, Android, bot Telegram, cyber security, AI, IoT, dan software desktop">
 
 <br>
 
-![proyek](https://img.shields.io/badge/proyek-13-6d55e8?style=flat-square&labelColor=0d0e17)
-![baru](https://img.shields.io/badge/baru-%2B3-f5c542?style=flat-square&labelColor=0d0e17)
+![proyek](https://img.shields.io/badge/proyek-14-6d55e8?style=flat-square&labelColor=0d0e17)
+![baru](https://img.shields.io/badge/baru-%2B1-f5c542?style=flat-square&labelColor=0d0e17)
 ![framework](https://img.shields.io/badge/framework-tanpa_(vanilla_JS)-ff7a1a?style=flat-square&labelColor=0d0e17)
 ![host](https://img.shields.io/badge/host-Cloudflare_Pages-F38020?style=flat-square&logo=cloudflare&logoColor=white&labelColor=0d0e17)
 ![host](https://img.shields.io/badge/host-Netlify-00C7B7?style=flat-square&logo=netlify&logoColor=white&labelColor=0d0e17)
@@ -17,21 +17,31 @@
 
 <br>
 
-<img src="assets/readme/section-01.svg" width="100%" alt="Bab 01 — Proyek: 13 proyek, 6 kategori, 2024 sampai 2026">
+<img src="assets/readme/section-01.svg" width="100%" alt="Bab 01 — Proyek: 14 proyek, 6 kategori, 2024 sampai 2026">
 
-<img src="assets/readme/showcase.svg" width="100%" alt="Tiga belas kartu proyek: SI-Kasang Kulim Zoo, Sistem E-ticketing, Transfer File, Tournament Bracket, SmartBin IoT, Telegram Bot Platform, Sign Language Translator, Test Speed 2, Tracking IP, Spy-Web, serta tiga proyek baru LensBridge Camera, LensBridge Download, dan LensBridge">
+<img src="assets/readme/showcase.svg" width="100%" alt="Empat belas kartu proyek: SI-Kasang Kulim Zoo, Sistem E-ticketing, Transfer File, Tournament Bracket, SmartBin IoT, Telegram Bot Platform, Sign Language Translator, Test Speed 2, Tracking IP, Spy-Web, LensBridge Camera, LensBridge Download, LensBridge, dan proyek baru Rectifolia">
 
 | Total | Sebelumnya | Baru ditambahkan |
 |:-:|:-:|---|
-| **13 proyek** | 10 | **+3**: LensBridge Camera (Web), LensBridge Download (Web), LensBridge (Desktop · repo) |
+| **14 proyek** | 13 | **+1**: Rectifolia (Web) |
 
 Proyek web bisa langsung di-preview di dalam halaman (tampilan desktop dan mobile). Proyek berbentuk repo seperti bot, tools, aplikasi Android, dan software desktop tampil dalam mode ringkasan berisi gambar sampul, penjelasan, dan daftar fitur. Chip filter memisahkan kategori **Web, Platform, AI, Android, Cyber Security, dan Desktop**, dan menu **Urutkan** menyusun kartu berdasarkan episode, judul (A–Z / Z–A), atau tahun (terbaru / terlama).
+
+### Proyek terbaru: Rectifolia
+
+<a href="https://github.com/xzySukran/rectifolia"><img src="img/rectifolia.webp" width="100%" alt="Rectifolia sedang memindai: lampu pemindai menyapu foto surat yang miring dan membuka hasilnya yang lurus dan bersih"></a>
+
+**Masalah.** Banyak aplikasi pemindai sudah canggih, tetapi pengguna paket gratis sering tertahan di langkah terakhir. Dokumennya sudah rapi, namun ekspornya harus bayar dan fitur terbaiknya dikunci.
+
+**Solusi.** Rectifolia memotong, meluruskan, dan membersihkan foto dokumen langsung di browser, lalu menyimpannya sebagai PDF, Word, atau gambar. Tanpa akun, watermark, atau biaya ekspor, dan foto tidak diunggah ke server.
+
+Dibuat dengan React, TypeScript, Motion, dan Web Worker. [Buka situs](https://rectifolia.pages.dev) · [Lihat kode](https://github.com/xzySukran/rectifolia)
 
 <br>
 
 <img src="assets/readme/section-02.svg" width="100%" alt="Bab 02 — Teknologi yang saya pakai di semua proyek">
 
-<img src="assets/readme/stack.svg" width="100%" alt="Teknologi per kategori. Frontend: Vue.js, React, Vite, HTML5, CSS3, JavaScript, PWA. Backend dan cloud: Node.js, Python, Firebase, Docker, Terraform, Oracle Cloud, Cloudflare Workers, Durable Objects. Mobile dan IoT: Kotlin, Android, ESP32, MQTT. Realtime dan bot: WebRTC, Socket.IO, Telegram Bot, FFmpeg, yt-dlp, H.264. Security: OSINT, Pentest, Bash, Geolocation API, PAKE, AES-GCM. AI dan machine learning: Machine Learning, MediaPipe, OpenCV, scikit-learn, Google Colab, edge-tts. Desktop dan sistem: Rust, egui, Media Foundation, WebAssembly, Windows 11, GitHub Actions. Halaman ini: HTML, CSS, vanilla JS, Cloudflare Pages, Cloudflare D1, Web Crypto">
+<img src="assets/readme/stack.svg" width="100%" alt="Teknologi per kategori. Frontend: Vue.js, React, Vite, HTML5, CSS3, JavaScript, PWA, TypeScript, Motion. Backend dan cloud: Node.js, Python, Firebase, Docker, Terraform, Oracle Cloud, Cloudflare Workers, Durable Objects. Mobile dan IoT: Kotlin, Android, ESP32, MQTT. Realtime dan bot: WebRTC, Socket.IO, Telegram Bot, FFmpeg, yt-dlp, H.264. Security: OSINT, Pentest, Bash, Geolocation API, PAKE, AES-GCM. AI dan machine learning: Machine Learning, MediaPipe, OpenCV, scikit-learn, Google Colab, edge-tts. Desktop dan sistem: Rust, egui, Media Foundation, WebAssembly, Windows 11, GitHub Actions. Halaman ini: HTML, CSS, vanilla JS, Cloudflare Pages, Cloudflare D1, Web Crypto">
 
 Halaman portofolionya sendiri dibangun **tanpa framework dan tanpa build step**: HTML semantik, CSS modern (`grid`, `clamp()`, custom properties, `<dialog>`), dan vanilla JavaScript (`IntersectionObserver`, `ResizeObserver`, `<canvas>`). Backend-nya cukup satu Cloudflare Pages Function dan database Cloudflare D1.
 
